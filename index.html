@@ -13,12 +13,26 @@ main{width:min(100%,1160px);padding:1.2rem clamp(.85rem,4vw,2.4rem) 4rem;margin:
 section{margin-top:2.4rem} .kicker{display:block;color:var(--rose);letter-spacing:.18em;font-weight:800;font-size:.74rem}.heading{font-size:clamp(1.55rem,5vw,2.35rem);margin:.2rem 0 .85rem;line-height:1.26}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.panel,.day{background:var(--white);border:1px solid var(--line);border-radius:1rem;padding:1rem clamp(1rem,3vw,1.55rem)}.panel h3{margin:0 0 .3rem;font-size:1.09rem}.panel p+p{margin-top:.55rem}.small{font-size:.89rem;color:var(--muted)}.alert,.note{padding:.75rem 1rem;border-radius:.66rem;margin:.8rem 0 0;background:var(--sage)}.alert{background:var(--gold)} .jump{display:flex;flex-wrap:wrap;gap:.42rem;margin:0 0 .9rem}.jump a,.links a{display:inline-block;padding:.3rem .65rem;border-radius:.55rem;background:var(--sage);text-decoration:none;font-size:.83rem;font-weight:700}.jump a{background:var(--pink);color:#682d23}.day{margin-bottom:.8rem;scroll-margin-top:.25rem}.day header{border-bottom:1px solid var(--line);padding:.1rem 0 .7rem;display:flex;gap:.5rem 1rem;align-items:baseline;flex-wrap:wrap}.day time{color:var(--rose);font-weight:800;font-variant-numeric:tabular-nums}.day h3{font-size:clamp(1.25rem,4vw,1.6rem);line-height:1.32}.tag{color:var(--muted);font-size:.81rem;margin-left:auto}.row{display:grid;grid-template-columns:7rem 1fr;padding:.65rem 0;border-bottom:1px solid #e7e6df;gap:.5rem}.row span:first-child{color:var(--rose);font-weight:740;font-size:.88rem;padding-top:.1rem}.row strong{display:block}.links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}.links a:hover{background:var(--pink)} details{background:#f6f2e9;border-radius:.6rem;margin-top:.65rem;padding:.55rem .75rem} summary{cursor:pointer;font-weight:750;color:var(--forest)}details p{padding-top:.5rem}.steps{margin:.2rem 0 .6rem;padding-left:1.4rem}.steps li+li{margin-top:.32rem}.fare{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}.fare th,.fare td{padding:.5rem;text-align:left;border-bottom:1px solid var(--line)}.fare td:not(:first-child),.fare th:not(:first-child){text-align:right;white-space:nowrap}label{display:block;font-weight:660}input{font:inherit;max-width:100%;padding:.22rem .48rem;border:1px solid #7a877e;border-radius:.4rem;background:white;width:8.3rem;margin:.2rem 0 .45rem;color:var(--ink)}output{display:block;font-size:1.15rem;font-weight:780;color:var(--forest)}footer{margin-top:2rem;border-top:1px solid var(--line);padding-top:.8rem}.panel ul{margin:.4rem 0 0;padding-left:1.25rem}.panel li+li{margin-top:.35rem}.ref a{overflow-wrap:anywhere}
 @media(max-width:680px){html{scroll-padding-top:5.9rem}.hero{grid-template-columns:1fr}.hero svg{margin:-1.3rem 0 0 auto;width:74%;max-height:200px}.intro{z-index:1}.grid{grid-template-columns:1fr}.row{grid-template-columns:4.7rem 1fr}.tag{margin-left:0;width:100%}.top div{padding:.5rem .9rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}} @media print{.top,.skip,.jump,.hero svg{display:none}.hero{min-height:0;color:#111;background:white;border:1px solid #999;display:block}.hero p,.pill,.eyebrow{color:#222}.hero h1{font-size:34pt}body,main{background:white;color:#111} section{margin-top:1.2rem}.panel,.day{break-inside:avoid}.grid{display:block}.panel{margin-bottom:.55rem}}
-.link-kind{align-self:center;display:inline-block;min-width:4.5rem;font-size:.78rem;color:var(--muted);font-weight:750}.links+.links{margin-top:.45rem}</style>
+.link-kind{align-self:center;display:inline-block;min-width:4.5rem;font-size:.78rem;color:var(--muted);font-weight:750}.links+.links{margin-top:.45rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1rem}
+.tab-btn{font:inherit;font-weight:800;cursor:pointer;border:1px solid var(--line);background:var(--white);color:var(--forest);border-radius:2rem;padding:.5rem 1.1rem}
+.tab-btn[aria-selected="true"]{background:var(--forest);color:var(--white);border-color:var(--forest)}
+.tab-btn:hover{border-color:var(--rose)}
+.transport{background:var(--sage);border-radius:.6rem;padding:.55rem .8rem;margin-top:.45rem;font-size:.92rem}
+.transport b{color:var(--forest)}
+@media print{.tabs{display:none}.tab-panel[hidden]{display:block}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳到行程</a>
 <header class="top"><div><span class="stamp">AICHI FIELD NOTES · 2027</span><nav aria-label="主要導覽"><a href="#plan">逐日行程</a><a href="#rail">交通</a><a href="#flights">選航班</a><a href="#yen">預算</a><a href="#refs">資料來源</a></nav></div></header>
 <main id="main">
+<div class="tabs" role="tablist" aria-label="行程版本">
+<button class="tab-btn" id="tab-btn-original" role="tab" aria-selected="true" aria-controls="tab-original" type="button">原本行程</button>
+<button class="tab-btn" id="tab-btn-muse" role="tab" aria-selected="false" aria-controls="tab-muse" type="button">Muse 版（含交通）</button>
+</div>
+<div id="tab-original" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-original">
+
 <header class="hero"><div class="intro"><span class="eyebrow">春の鉄道散歩 · 日本愛知</span><h1>春日名古屋</h1><p>從城外的櫻花、熱田的鰻魚飯，到長島花田與常滑陶器小巷。五天只搭電車、巴士和走路。</p><div class="pills"><span class="pill">04.05 MON → 04.09 FRI</span><span class="pill">市區 2 晚 · 彌富 2 晚</span><span class="pill">不租車</span></div></div>
 <svg viewBox="0 0 520 355" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#202e28" stroke-opacity=".14"/></pattern></defs>
@@ -101,6 +115,67 @@ section{margin-top:2.4rem} .kicker{display:block;color:var(--rose);letter-spacin
 <article class="panel ref"><h3>想查原文，從這裡進</h3><ul><li><a href="https://trainbus.meitetsu.co.jp/meitetsu-transfer/pc/transfer/TransferSearch">名鐵換乘與票價</a> · <a href="https://www.centrair.jp/tzh/access/train.html">機場到市區（繁中）</a></li><li><a href="https://www.kintetsu.co.jp/foreign/chinese-han/">近鐵（繁中）</a> · <a href="https://www.city.yatomi.lg.jp/shisei/1000629/1000632.html">彌富市交通</a></li><li><a href="https://www.nagashima-onsen.co.jp/nabana/illumination/index.html">名花之里 2026–27 燈季</a> · <a href="https://www.kankomie.or.jp/spot/3573">桑名九華公園</a></li><li><a href="https://aichinow.pref.aichi.jp/tw/modelcourse/detail/6/">愛知官方常滑半日路線（繁中）</a> · <a href="https://www.centrair.jp/flight-of-dreams/access.html">機場 FLIGHT OF DREAMS</a></li></ul></article>
 </div></section>
 <footer class="small">春日名古屋 · 2027.04.05–04.09 · 2026/12/02 查核。行程時間為日本當地時間；營運及票價依官方更新。</footer>
+</div>
+<div id="tab-muse" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-muse" hidden>
+<section aria-labelledby="muse-intro"><span class="kicker">MUSE 版 / 含逐段交通</span><h2 id="muse-intro" class="heading">同一趟行程，把交通和緩衝寫清楚</h2>
+<div class="panel"><p>這是 Muse 依原本行程整理的版本：<b>4/5–4/7 跟朋友玩市區（4/6 五人集合日），4/8–4/9 排郊區</b>，住宿一樣是久屋大通・榮兩晚、彌富兩晚。差別在於每一移動段都標了搭什麼車、往哪個方向、在哪站下車，並把航班時段先以 <b>CX530（4/5 15:30 抵達 NGO）／CX531（4/9 16:40 起飛）</b>來排——機票尚未訂，時間若變，這版的出發緩衝要跟著改。</p>
+<p class="note">先講結論：櫻花景點不用搶票，名古屋城現場買 ¥500、鶴舞公園和山崎川免費、名花之里現場買 ¥2,500。真正要排隊的是蓬萊軒鰻魚三吃，策略是先拿候位再逛熱田神宮。</p></div></section>
+
+<section><span class="kicker">逐日路線＋交通</span><h2 class="heading">五天怎麼走、怎麼搭</h2>
+
+<article class="day"><header><time datetime="2027-04-05">04.05 一</time><h3>抵達名古屋，先安頓再吃飯看夜景</h3><span class="tag">住：久屋大通・榮</span></header>
+<div class="row"><span>15:30</span><div><strong>CX530 抵達中部國際機場 NGO</strong>入境、領行李後，從 Access Plaza 進名鐵中部國際機場站。
+<div class="transport"><b>交通：</b>名鐵機場站 → 名鐵名古屋（μ-SKY 約 28 分、全車指定席，含指定席 ¥1,430；一般車廂 ¥980，抓 35–50 分），在名古屋站沿「地下鉄」指標轉<b>櫻通線往德重方向</b>，到<b>久屋大通站</b>下車。下機後抓 1.5–2 小時到住宿區，約 17:00–17:30。</div></div></div>
+<div class="row"><span>傍晚</span><div><strong>Oasis 21 → 久屋大通公園 → 中部電力 MIRAI TOWER（看外觀）</strong>放好行李再出門，全程步行，不用買塔票。抵達比原行程目標晚一點，晚餐和夜景若來不及就二選一，不要硬排。</div></div>
+<div class="row"><span>晚餐</span><div><strong>榮吃味噌豬排或雞翅</strong>五人先約 Oasis 21 地面層集合；熱門店排太久就換榮地下街，步行可達。</div></div>
+</article>
+
+<article class="day"><header><time datetime="2027-04-06">04.06 二</time><h3>名古屋城、大須、鶴舞公園，賞櫻主日（五人集合）</h3><span class="tag">住：久屋大通・榮</span></header>
+<div class="row"><span>09:00</span><div><strong>名古屋城＋本丸御殿</strong>先排本丸御殿，再看城牆與櫻花，停留約 2 小時。成人 ¥500 現場買，不用搶票；天守不開放入內不影響走法。
+<div class="transport"><b>交通：</b>久屋大通站搭地鐵<b>名城線往名古屋城方向</b>，到<b>名古屋城站</b>下車，從東門進。</div></div></div>
+<div class="row"><span>11:45</span><div><strong>大須商店街午餐</strong>五人想吃不同間可以分散，先約好集合點和時間。
+<div class="transport"><b>交通：</b>名古屋城站搭名城線往榮・上前津方向，到<b>上前津站</b>下車，步行進大須商店街。</div></div></div>
+<div class="row"><span>14:00</span><div><strong>鶴舞公園賞櫻 → 回榮吃晚餐</strong>公園免費，留 60–90 分鐘。下大雨就保留本丸御殿和大須有頂棚街區，公園移到隔天有餘裕才去。
+<div class="transport"><b>交通：</b>上前津站轉<b>鶴舞線往赤池方向</b>，下一站<b>鶴舞站</b>下車步行進公園；回程鶴舞 → 上前津轉名城線回榮／久屋大通。</div></div></div>
+<details><summary>想吃炭燒富士總店？可替換今天午餐</summary><p>名古屋城 → 名城線到上前津轉鶴舞線 → 鶴舞站，步行約 8 分到總店；吃完直接接鶴舞公園，大須挪到其他空檔。五人以上請先洽店家。</p></details>
+</article>
+
+<article class="day"><header><time datetime="2027-04-07">04.07 三</time><h3>熱田神宮與鰻魚三吃，下午換宿彌富</h3><span class="tag">住：彌富</span></header>
+<div class="row"><span>09:00</span><div><strong>退房 → 名古屋站寄行李</strong>行李存近鐵／名鐵區好找的櫃子，拍下櫃號和樓層；大櫃滿就改站內寄物櫃台。
+<div class="transport"><b>交通：</b>久屋大通站搭<b>櫻通線往名古屋方向</b>，到<b>名古屋站</b>下車。</div></div></div>
+<div class="row"><span>10:30</span><div><strong>熱田蓬萊軒神宮店先拿候位 → 逛熱田神宮 → 12:00 左右吃鰻魚三吃</strong>招牌 ¥4,950／人。神宮店週二例休、本店週三例休，這天認準神宮店。一般鰻魚飯以現場候位為主，不要當成可訂位。
+<div class="transport"><b>交通：</b>名鐵名古屋站搭名鐵到<b>神宮前站</b>，下車步行到熱田神宮與神宮店。</div></div></div>
+<div class="row"><span>13:45</span><div><strong>花況好才加山崎川（加碼，不硬排）</strong>若鰻魚排太久，或 15:00 前無法開始回程，就直接回名古屋站取行李，守住換宿緩衝。
+<div class="transport"><b>交通：</b>熱田神宮傳馬町站搭名城線，經新瑞橋往<b>瑞穗運動場東站</b>，下車步行到山崎川。</div></div></div>
+<div class="row"><span>15:30 起</span><div><strong>名古屋站取行李 → 近鐵彌富 → 入住</strong>到站後按訂單地圖移動，預留步行、採買和入住時間；下雨或大件行李可短程搭計程車。
+<div class="transport"><b>交通：</b>進「<b>近鐵名古屋</b>」閘口（不是名鐵名古屋），搭停靠近鐵彌富的<b>近鐵名古屋線急行</b>，車程約 15–20 分、單程參考 ¥430，到<b>近鐵彌富站</b>下車。</div></div></div>
+</article>
+
+<article class="day"><header><time datetime="2027-04-08">04.08 四</time><h3>郊區日：長島名花之里，從白天待到點燈</h3><span class="tag">住：彌富</span></header>
+<div class="row"><span>上午</span><div><strong>睡晚一點，彌富輕鬆走走、吃午餐</strong>想多追一個櫻花點才加桑名九華公園：近鐵彌富 → 桑名，東口步行約 20 分；午餐後從桑名搭普通車回近鐵長島轉巴士。</div></div>
+<div class="row"><span>14:30 起</span><div><strong>前往名花之里</strong>上車前先查好回程巴士和近鐵接續。
+<div class="transport"><b>交通：</b>近鐵彌富站往桑名方向搭<b>準急或普通車</b>一站到<b>近鐵長島站</b>（別坐平日通常不停長島的急行），出站轉三重交通直達巴士約 10 分、成人單程 ¥250，備日圓零錢。</div></div></div>
+<div class="row"><span>16:00 起</span><div><strong>看鬱金香／秋海棠，園內用餐等點燈</strong>門票 ¥2,500，含 ¥1,000 園內抵用券及秋海棠溫室入場，現場買即可。先逛花田，再用餐、看光之隧道；花況和點燈時間出發前看官網。</div></div>
+<div class="row"><span>點燈後</span><div><strong>回彌富</strong>搭倒數第二班或更早的回程巴士，不要壓末班。
+<div class="transport"><b>交通：</b>名花之里巴士 → 近鐵長島站 → 近鐵普通／準急回近鐵彌富站。</div></div></div>
+<details><summary>想看古城？換成犬山一日，不與長島同排</summary><p>近鐵彌富 → 近鐵名古屋，站內轉名鐵犬山線 → 犬山遊園站，西口沿木曾川步行約 15 分到犬山城（¥1,000）。比長島多搭兩段車，陰雨想待室內可改豐田產業技術紀念館。</p></details>
+</article>
+
+<article class="day"><header><time datetime="2027-04-09">04.09 五</time><h3>回程日：直達機場，不排常滑</h3><span class="tag">兩人返程 · CX531 16:40</span></header>
+<div class="row"><span>11:30–12:00</span><div><strong>離開彌富前往機場</strong>回程 16:40 起飛，照原行程自己的規則，17:00 前的航班只排直達機場，常滑這次先跳過。
+<div class="transport"><b>交通：</b>近鐵彌富 → <b>近鐵名古屋</b>，帶行李步行換乘到<b>名鐵名古屋</b>（留 15–20 分），再搭名鐵 μ-SKY（約 28 分、¥1,430）或一般車廂（¥980、35–50 分）到中部國際機場站。住宿到航廈抓 1.5–2 小時，目標約 13:40 抵達機場。</div></div></div>
+<div class="row"><span>抵達後</span><div><strong>先辦報到和行李</strong>時間有餘裕且還沒過安檢，可逛機場商店或公共區的 FLIGHT OF DREAMS，不要拖著行李去常滑冒險。</div></div>
+</article>
+</section>
+
+<section><span class="kicker">交通總整理</span><h2 class="heading">四個「名古屋」，不要走錯閘口</h2>
+<div class="grid">
+<article class="panel"><h3>按公司找站名</h3><ol class="steps"><li><b>地鐵名古屋</b>：櫻通線去久屋大通，東山線去榮。</li><li><b>名鐵名古屋</b>：去機場、神宮前、犬山、常滑；同月台目的地不同，上車前看終點。</li><li><b>近鐵名古屋</b>：去近鐵彌富、近鐵長島、桑名；指定席「特急」和免加價「急行」不同。</li><li><b>JR 名古屋</b>：關西本線也停「彌富」，但和「近鐵彌富」是不同閘口，這趟以近鐵為主。</li></ol></article>
+<article class="panel"><h3>票卡怎麼刷</h3><p>每人一張 Suica、ICOCA 或 manaca，多數地鐵、名鐵、近鐵都能刷；換不同公司要先出閘再刷入。μ-SKY 指定席另外買。</p><p>這趟跨三家公司，<b>不用先買全程周遊券</b>；市區某天確定搭很多趟，再和地鐵 24 小時券比價。長島接駁巴士備日圓零錢，付款方式出發前再查。</p></article>
+</div>
+<p class="note">花期提醒：4/5–9 不保證正好滿開，出發前一週看名古屋官方櫻花專題，哪天花況最好就優先給名古屋城和鶴舞公園。票價與班次為整理當下參考，營運依官方更新。</p>
+</section>
+</div>
 </main>
 <script>
 const yenFmt=new Intl.NumberFormat('zh-TW',{maximumFractionDigits:0});
@@ -109,5 +184,26 @@ function updateYen(){const r=rateEl.valueAsNumber,n=amountEl.valueAsNumber,ok=Nu
 document.querySelectorAll('[data-yen]').forEach(el=>{el.textContent=ok?'NT$'+yenFmt.format(Number(el.dataset.yen)*r):'—'});
 out.value=ok&&Number.isFinite(n)&&n>=0?'約 NT$'+yenFmt.format(r*n):'請輸入有效的日圓金額與匯率';}
 rateEl.addEventListener('input',updateYen);amountEl.addEventListener('input',updateYen); updateYen();
+</script>
+
+<script>
+(function(){
+  var btns={original:document.querySelector('#tab-btn-original'),muse:document.querySelector('#tab-btn-muse')};
+  var panels={original:document.querySelector('#tab-original'),muse:document.querySelector('#tab-muse')};
+  function show(name,push){
+    Object.keys(btns).forEach(function(k){
+      var on=k===name;
+      btns[k].setAttribute('aria-selected',on?'true':'false');
+      panels[k].hidden=!on;
+    });
+    if(push){history.replaceState(null,'',name==='muse'?'#muse':'#plan');}
+  }
+  btns.original.addEventListener('click',function(){show('original',true);});
+  btns.muse.addEventListener('click',function(){show('muse',true);});
+  document.querySelectorAll('.top nav a').forEach(function(a){
+    a.addEventListener('click',function(){show('original',false);});
+  });
+  if(location.hash==='#muse'){show('muse',false);}
+})();
 </script>
 </body></html>
